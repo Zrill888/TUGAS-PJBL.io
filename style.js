@@ -97,30 +97,23 @@ tombolMembantu.forEach(function (tombol) {
         }
     });
 
-    // Tangkap aksi tombol Masuk pada halaman login.html
-    const loginForm = document.querySelector(".auth-form");
-    if (loginForm && window.location.pathname.includes("login.html")) {
-        const btnSubmitMasuk = loginForm.querySelector('a.btn.btn-block');
-        if (btnSubmitMasuk) {
-            btnSubmitMasuk.addEventListener("click", function (e) {
+    // Tangkap aksi tombol Masuk / Daftar pada halaman login.html dan registrasi.html
+    const authForm = document.querySelector(".auth-form");
+    if (authForm) {
+        const authButtons = authForm.querySelectorAll('a.btn.btn-block');
+        authButtons.forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
                 e.preventDefault();
                 localStorage.setItem("sambal_is_login", "true");
-                window.location.href = "beranda.html";
+                window.location.href = "index.html";
             });
-        }
-    }
+        });
 
-    // Tangkap aksi tombol Daftar pada halaman registrasi.html
-    const regForm = document.querySelector(".auth-form");
-    if (regForm && window.location.pathname.includes("registrasi.html")) {
-        const btnSubmitReg = regForm.querySelector('a.btn.btn-block');
-        if (btnSubmitReg) {
-            btnSubmitReg.addEventListener("click", function (e) {
-                e.preventDefault();
-                localStorage.setItem("sambal_is_login", "true");
-                window.location.href = "beranda.html";
-            });
-        }
+        authForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            localStorage.setItem("sambal_is_login", "true");
+            window.location.href = "index.html";
+        });
     }
 
     // Tangkap aksi tombol Keluar di menu samping (profil / riwayat pesanan)
@@ -130,7 +123,7 @@ tombolMembantu.forEach(function (tombol) {
             link.addEventListener("click", function (e) {
                 e.preventDefault();
                 localStorage.removeItem("sambal_is_login");
-                window.location.href = "beranda.html";
+                window.location.href = "index.html";
             });
         }
     });
